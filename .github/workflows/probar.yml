@@ -1,0 +1,14 @@
+# Corre el reporte en una Mac real de GitHub y revisa que salgan las cifras.
+name: probar
+on: [push, pull_request]
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          zsh memoria.sh | tee salida.txt
+          grep -q "Presión de memoria" salida.txt
+          grep -Eq "Total: +[0-9]+\.[0-9] GB" salida.txt
+          grep -Eq "Encendida hace: +[0-9]+ días" salida.txt
+          grep -Eq "^ +[0-9]+ MB  " salida.txt
